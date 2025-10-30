@@ -14,7 +14,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY main.py .
 
 # Expose FastAPI default port
-EXPOSE 8088
+EXPOSE 8000
 
 # Run the API with Uvicorn
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8088"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -1,0 +1,30 @@
+name: Deploy to Proxmox
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Build Docker image
+        run: |
+          docker build -t pdf-text-extractor .
+
+      - name: Stop existing container (if any)
+        run: |
+          docker stop pdf-text-extractor || true
+          docker rm pdf-text-extractor || true
+
+      - name: Run container
+        run: |
+          docker run -d \
+            --name pdf-text-extractor \
+            --restart unless-stopped \
+            -p 3010:8000 \
+            pdf-text-extractor
